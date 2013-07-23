@@ -1,8 +1,10 @@
+Initial Installation
+--------------------
 1. Install via pip^:
 
     pip install newrelic-plugin-agent
 
-2. Copy the configuration file example from `/opt/newrelic_plugin_agent/newrelic_plugin_agent.cfg` to `/etc/newrelic/newrelic_plugin_agent.cfg` and edit the configuration in that file adding your New Relic license key and uncommenting and configuring the appropriate plugins.
+2. Copy the configuration file example from `/opt/newrelic_plugin_agent/newrelic_plugin_agent.cfg` to `/etc/newrelic/newrelic_plugin_agent.cfg` and edit the configuration in that file adding your New Relic license key and uncommenting and configuring the appropriate plugins. See [Configuration] for more information on configuring the plugin.
 3. Make a `/var/log/newrelic` directory and make sure it is writable by the user specified in the configuration file
 4. Make a `/var/run/newrelic` directory and make sure it is writable by the user specified in the configuration file
 5. Copy the appropriate init.d script from `/opt/newrelic_plugin_agent` to /etc/init.d:
