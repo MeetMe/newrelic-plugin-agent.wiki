@@ -1,4 +1,0 @@
-- [Installation Instructions](Installation)
-- Configuration
-- Troubleshooting
-- Extending
