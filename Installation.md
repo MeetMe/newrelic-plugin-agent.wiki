@@ -1,19 +1,43 @@
-1. Install via pip*:
+1. Install via pip^:
 
     pip install newrelic-plugin-agent
 
-* See pip installation instructions at http://www.pip-installer.org/en/latest/installing.html
+2. Copy the configuration file example from `/opt/newrelic_plugin_agent/newrelic_plugin_agent.cfg` to `/etc/newrelic/newrelic_plugin_agent.cfg` and edit the configuration in that file adding your New Relic license key and uncommenting and configuring the appropriate plugins.
+3. Make a `/var/log/newrelic` directory and make sure it is writable by the user specified in the configuration file
+4. Make a `/var/run/newrelic` directory and make sure it is writable by the user specified in the configuration file
+5. Copy the appropriate init.d script from `/opt/newrelic_plugin_agent` to /etc/init.d:
 
-2. Copy the configuration file example from /opt/newrelic_plugin_agent/newrelic_plugin_agent.cfg to /etc/newrelic/newrelic_plugin_agent.cfg and edit the configuration in that file.
+Ubuntu/Debian:
 
-3. Make a /var/log/newrelic directory and make sure it is writable by the user specified in the configuration file
+    cp /opt/newrelic_plugin_agent/nerelic_plugin_agent.deb /etc/init.d/newrelic_plugin_agent
+    chmod u+x /etc/init.d/newrelic_plugin_agent
+    update-rc.d newrelic_plugin_agent defaults
+    service newrelic_plugin_agent start
 
-4. Make a /var/run/newrelic directory and make sure it is writable by the user specified in the configuration file
+RHEL/CentOS:
 
-5. Run the app:
+    cp /opt/newrelic_plugin_agent/nerelic_plugin_agent.rhel /etc/init.d/newrelic_plugin_agent
+    chmod u+x /etc/init.d/newrelic_plugin_agent
+    chkconfig newrelic_plugin_agent default
+    service newrelic_plugin_agent start
 
-    newrelic_plugin_agent -c PATH-TO-CONF-FILE [-f]
+^ If you need to install pip, see pip installation instructions at http://www.pip-installer.org/en/latest/installing.html
 
-Where -f is to run it in the foreground instead of as a daemon.
+##Installation Additional Requirements
 
-Sample configuration and init.d scripts are installed to /opt/newrelic_plugin_agent in addition to a PHP script required for APC monitoring.
+### MongoDB, PostgreSQL, pgBouncer
+
+To use the MongoDB the mongodb library is required. For the pgBouncer or PostgreSQL plugin you must install the psycopg2 library. To easily do this, make sure you have the latest version of pip installed (http://www.pip-installer.org/). This should be done after installing the agent itself:
+
+    pip install -e newrelic_plugin_agent[mongodb]
+
+or
+
+    pip install -e newrelic_plugin_agent[pgbouncer]
+
+or
+
+    pip install -e newrelic_plugin_agent[postgresql]
+
+### PHP APC
+Copy the `apc-nrp.php` script to a directory that can be served by your web server or php-fpm application. Edit the newrelic_plugin_agent configuration to point to the appropriate URL.
