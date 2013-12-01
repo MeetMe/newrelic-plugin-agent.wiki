@@ -11,7 +11,7 @@ Initial Installation
 
 Ubuntu/Debian:
 
-    cp /opt/newrelic_plugin_agent/nerelic_plugin_agent.deb /etc/init.d/newrelic_plugin_agent
+    cp /opt/newrelic_plugin_agent/newrelic_plugin_agent.deb /etc/init.d/newrelic_plugin_agent
     chmod u+x /etc/init.d/newrelic_plugin_agent
     update-rc.d newrelic_plugin_agent defaults
     service newrelic_plugin_agent start
