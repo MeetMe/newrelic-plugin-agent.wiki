@@ -18,7 +18,7 @@ Ubuntu/Debian:
 
 RHEL/CentOS:
 
-    cp /opt/newrelic_plugin_agent/nerelic_plugin_agent.rhel /etc/init.d/newrelic_plugin_agent
+    cp /opt/newrelic_plugin_agent/newrelic_plugin_agent.rhel /etc/init.d/newrelic_plugin_agent
     chmod u+x /etc/init.d/newrelic_plugin_agent
     chkconfig newrelic_plugin_agent default
     service newrelic_plugin_agent start
