@@ -21,7 +21,7 @@ You'll be prompted for your password to share the source folder with the VM. Onc
 vagrant ssh
 ```
 
-Once in the VM, you'll want to set your NewRelic license key. Supposing your license key is ABCD1234:
+Once in the VM, you'll want to set your NewRelic license key. Supposing your license key is `ABCD1234`:
 
 ```bash
 core@core-01 ~ $ newrelic-key ABCD1234
