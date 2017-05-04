@@ -1,6 +1,6 @@
 ## Alerts 
 
-Configuring an alert on a custom metric in New Relic means you need to know the name of the metric you want. 
+Configuring an alert on a custom metric in New Relic means you need to know the name of the metric you want. A good way to see the metric names is to enable debug logging for the plugin. To do that, modify the plugin config file (e.g., `/etc/newrelic/newrelic-plugin-agent.cfg`): Logging.loggers.newrelic_plugin_agent.level setting to `DEBUG`. Then, restart the plugin.
 
 ### Apache
 
