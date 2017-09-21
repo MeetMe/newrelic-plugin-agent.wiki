@@ -1,13 +1,18 @@
 Initial Installation
 --------------------
-1. Install via pip^:
+1. Install via pip (if you need to install pip, see [pip installation instructions](http://www.pip-installer.org/en/latest/installing.html)):
 
 `pip install newrelic-plugin-agent`
 
 2. Copy the configuration file example from `/opt/newrelic_plugin_agent/newrelic_plugin_agent.cfg` to `/etc/newrelic/newrelic_plugin_agent.cfg` and edit the configuration in that file adding your New Relic license key and uncommenting and configuring the appropriate plugins. See [Configuration] for more information on configuring the plugin.
 3. Make a `/var/log/newrelic` directory and make sure it is writable by the user specified in the configuration file
 4. Make a `/var/run/newrelic` directory and make sure it is writable by the user specified in the configuration file
-5. Copy the appropriate init.d script from `/opt/newrelic_plugin_agent` to /etc/init.d:
+
+## Creating the service
+
+### upstart/init.d
+
+Copy the appropriate init.d script from `/opt/newrelic_plugin_agent` to /etc/init.d:
 
 Ubuntu/Debian:
 
@@ -23,9 +28,27 @@ RHEL/CentOS:
     chkconfig newrelic_plugin_agent default
     service newrelic_plugin_agent start
 
-^ If you need to install pip, see pip installation instructions at http://www.pip-installer.org/en/latest/installing.html
+### systemd
 
-##Installation Additional Requirements
+Create the service file `/lib/systemd/system/newrelic-plugin-agent.service`
+
+```
+[Unit]
+Description=NewRelic Plugin Agent
+
+[Service]
+Type=forking
+ExecStart=/usr/local/bin/newrelic-plugin-agent -c /etc/newrelic/newrelic-plugin-agent.cfg
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+And start the service with `sudo systemctl start newrelic-plugin-agent.service`.<br>
+To activate the service on boot by default, run: `sudo systemctl enable newrelic-plugin-agent.service`.
+
+## Installation Additional Requirements
 
 ### MongoDB, PostgreSQL, pgBouncer
 
