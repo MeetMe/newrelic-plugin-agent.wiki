@@ -30,22 +30,9 @@ RHEL/CentOS:
 
 ### systemd
 
-Create the service file `/lib/systemd/system/newrelic-plugin-agent.service`
+Create the service file `/lib/systemd/system/newrelic-plugin-agent.service`. Copy the content from https://github.com/MeetMe/newrelic-plugin-agent/blob/master/etc/systemd/system/newrelic-plugin-agent.service
 
-```
-[Unit]
-Description=NewRelic Plugin Agent
-
-[Service]
-Type=forking
-ExecStart=/usr/local/bin/newrelic-plugin-agent -c /etc/newrelic/newrelic-plugin-agent.cfg
-Restart=always
-
-[Install]
-WantedBy=multi-user.target
-```
-
-And start the service with `sudo systemctl start newrelic-plugin-agent.service`.<br>
+Start the service with `sudo systemctl start newrelic-plugin-agent.service`.<br>
 To activate the service on boot by default, run: `sudo systemctl enable newrelic-plugin-agent.service`.
 
 ## Installation Additional Requirements
