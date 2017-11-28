@@ -1,6 +1,6 @@
 Initial Installation
 --------------------
-1. Install via pip (if you need to install pip, see [pip installation instructions](http://www.pip-installer.org/en/latest/installing.html)):
+1. Install via pip (if you need to install pip, see [pip installation instructions](https://pip.pypa.io/en/stable/installing/)):
 
 `pip install newrelic-plugin-agent`
 
